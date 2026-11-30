@@ -1,0 +1,9 @@
+flowchart LR
+  A["US_Accidents_March23.csv<br/>Bronze / неизменяемый источник"] --> B["Airflow DAG<br/>проверка и оркестрация"]
+  B --> C["Apache Spark<br/>локальный режим"]
+  C --> D["Silver<br/>Parquet, очищенные записи"]
+  D --> E["Gold<br/>Parquet и CSV marts"]
+  E --> F["PostgreSQL<br/>аналитические витрины"]
+  F --> G["Yandex DataLens<br/>дашборд"]
+  C --> H["Метрики качества<br/>проверки гипотез, ML"]
+  H --> E

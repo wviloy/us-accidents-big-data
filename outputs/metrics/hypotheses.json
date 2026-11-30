@@ -1,0 +1,2076 @@
+{
+  "note": "Association tests describe the dataset, not causation. Severity is traffic impact, not human injury severity.",
+  "h1_weather_severity": {
+    "test": "chi-square independence",
+    "chi2": 367320.7939908218,
+    "degrees_freedom": 144,
+    "p_value": 0.0,
+    "cramers_v": 0.12586862921901473,
+    "p_value_display": "<1e-300 (floating-point underflow)",
+    "n": 7728394,
+    "weather_groups": 49,
+    "severity_levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "significant_at_0_05": true,
+    "weather_counts_by_severity": [
+      {
+        "weather_group": "Clear",
+        "severity": 2,
+        "count": 536971
+      },
+      {
+        "weather_group": "Fair",
+        "severity": 3,
+        "count": 240084
+      },
+      {
+        "weather_group": "Partly Cloudy",
+        "severity": 2,
+        "count": 548760
+      },
+      {
+        "weather_group": "Rain",
+        "severity": 2,
+        "count": 63613
+      },
+      {
+        "weather_group": "Thunder",
+        "severity": 2,
+        "count": 11930
+      },
+      {
+        "weather_group": "Scattered Clouds",
+        "severity": 2,
+        "count": 132748
+      },
+      {
+        "weather_group": "Mist",
+        "severity": 3,
+        "count": 746
+      },
+      {
+        "weather_group": "Mostly Cloudy / Windy",
+        "severity": 2,
+        "count": 13598
+      },
+      {
+        "weather_group": "Partly Cloudy / Windy",
+        "severity": 3,
+        "count": 1329
+      },
+      {
+        "weather_group": "Light Drizzle",
+        "severity": 3,
+        "count": 4746
+      },
+      {
+        "weather_group": "Fog",
+        "severity": 4,
+        "count": 2774
+      },
+      {
+        "weather_group": "Partly Cloudy",
+        "severity": 1,
+        "count": 6820
+      },
+      {
+        "weather_group": "Mostly Cloudy / Windy",
+        "severity": 4,
+        "count": 407
+      },
+      {
+        "weather_group": "Light Freezing Drizzle",
+        "severity": 2,
+        "count": 852
+      },
+      {
+        "weather_group": "Heavy Rain",
+        "severity": 4,
+        "count": 753
+      },
+      {
+        "weather_group": "Heavy Snow",
+        "severity": 3,
+        "count": 659
+      },
+      {
+        "weather_group": "Fog",
+        "severity": 1,
+        "count": 662
+      },
+      {
+        "weather_group": "Thunderstorms and Rain",
+        "severity": 2,
+        "count": 1254
+      },
+      {
+        "weather_group": "Heavy Rain",
+        "severity": 1,
+        "count": 194
+      },
+      {
+        "weather_group": "Overcast",
+        "severity": 1,
+        "count": 115
+      },
+      {
+        "weather_group": "Snow",
+        "severity": 1,
+        "count": 30
+      },
+      {
+        "weather_group": "Scattered Clouds",
+        "severity": 1,
+        "count": 73
+      },
+      {
+        "weather_group": "Haze",
+        "severity": 1,
+        "count": 222
+      },
+      {
+        "weather_group": "Light Rain with Thunder",
+        "severity": 4,
+        "count": 249
+      },
+      {
+        "weather_group": "Snow / Windy",
+        "severity": 4,
+        "count": 43
+      },
+      {
+        "weather_group": "Rain / Windy",
+        "severity": 1,
+        "count": 13
+      },
+      {
+        "weather_group": "Fair / Windy",
+        "severity": 2,
+        "count": 30845
+      },
+      {
+        "weather_group": "Thunder",
+        "severity": 3,
+        "count": 1866
+      },
+      {
+        "weather_group": "Overcast",
+        "severity": 3,
+        "count": 119946
+      },
+      {
+        "weather_group": "Thunder in the Vicinity",
+        "severity": 2,
+        "count": 14877
+      },
+      {
+        "weather_group": "Heavy T-Storm",
+        "severity": 2,
+        "count": 7751
+      },
+      {
+        "weather_group": "Light Rain with Thunder",
+        "severity": 3,
+        "count": 2414
+      },
+      {
+        "weather_group": "Drizzle",
+        "severity": 3,
+        "count": 942
+      },
+      {
+        "weather_group": "Wintry Mix",
+        "severity": 2,
+        "count": 10286
+      },
+      {
+        "weather_group": "Heavy Snow",
+        "severity": 2,
+        "count": 4080
+      },
+      {
+        "weather_group": "Snow",
+        "severity": 3,
+        "count": 2402
+      },
+      {
+        "weather_group": "Rain",
+        "severity": 4,
+        "count": 2029
+      },
+      {
+        "weather_group": "Light Snow / Windy",
+        "severity": 2,
+        "count": 6148
+      },
+      {
+        "weather_group": "N/A Precipitation",
+        "severity": 4,
+        "count": 123
+      },
+      {
+        "weather_group": "Snow / Windy",
+        "severity": 3,
+        "count": 94
+      },
+      {
+        "weather_group": "Snow",
+        "severity": 4,
+        "count": 718
+      },
+      {
+        "weather_group": "Thunderstorm",
+        "severity": 2,
+        "count": 2729
+      },
+      {
+        "weather_group": "Heavy Thunderstorms and Rain",
+        "severity": 3,
+        "count": 1011
+      },
+      {
+        "weather_group": "Haze / Windy",
+        "severity": 3,
+        "count": 56
+      },
+      {
+        "weather_group": "Mostly Cloudy",
+        "severity": 1,
+        "count": 10676
+      },
+      {
+        "weather_group": "Smoke",
+        "severity": 4,
+        "count": 399
+      },
+      {
+        "weather_group": "Thunder in the Vicinity",
+        "severity": 1,
+        "count": 177
+      },
+      {
+        "weather_group": "Heavy Thunderstorms and Rain",
+        "severity": 4,
+        "count": 64
+      },
+      {
+        "weather_group": "Thunderstorm",
+        "severity": 4,
+        "count": 111
+      },
+      {
+        "weather_group": "Haze / Windy",
+        "severity": 4,
+        "count": 59
+      },
+      {
+        "weather_group": "Mist",
+        "severity": 1,
+        "count": 8
+      },
+      {
+        "weather_group": "Fair / Windy",
+        "severity": 1,
+        "count": 358
+      },
+      {
+        "weather_group": "Light Drizzle",
+        "severity": 2,
+        "count": 17040
+      },
+      {
+        "weather_group": "Partly Cloudy",
+        "severity": 4,
+        "count": 15700
+      },
+      {
+        "weather_group": "Rain / Windy",
+        "severity": 2,
+        "count": 1970
+      },
+      {
+        "weather_group": "Haze",
+        "severity": 4,
+        "count": 1073
+      },
+      {
+        "weather_group": "Light Thunderstorms and Rain",
+        "severity": 2,
+        "count": 2897
+      },
+      {
+        "weather_group": "Clear",
+        "severity": 1,
+        "count": 337
+      },
+      {
+        "weather_group": "Rain / Windy",
+        "severity": 4,
+        "count": 47
+      },
+      {
+        "weather_group": "Light Freezing Drizzle",
+        "severity": 4,
+        "count": 56
+      },
+      {
+        "weather_group": "Light Snow",
+        "severity": 1,
+        "count": 86
+      },
+      {
+        "weather_group": "Rain",
+        "severity": 1,
+        "count": 458
+      },
+      {
+        "weather_group": "Smoke",
+        "severity": 1,
+        "count": 8
+      },
+      {
+        "weather_group": "Cloudy / Windy",
+        "severity": 1,
+        "count": 104
+      },
+      {
+        "weather_group": "Mostly Cloudy / Windy",
+        "severity": 1,
+        "count": 179
+      },
+      {
+        "weather_group": "Other",
+        "severity": 1,
+        "count": 44
+      },
+      {
+        "weather_group": "Light Snow / Windy",
+        "severity": 1,
+        "count": 3
+      },
+      {
+        "weather_group": "Light Rain",
+        "severity": 3,
+        "count": 71097
+      },
+      {
+        "weather_group": "Fair",
+        "severity": 2,
+        "count": 2226576
+      },
+      {
+        "weather_group": "Mostly Cloudy",
+        "severity": 3,
+        "count": 189229
+      },
+      {
+        "weather_group": "Partly Cloudy",
+        "severity": 3,
+        "count": 127692
+      },
+      {
+        "weather_group": "Mostly Cloudy",
+        "severity": 2,
+        "count": 792735
+      },
+      {
+        "weather_group": "Fair",
+        "severity": 4,
+        "count": 59783
+      },
+      {
+        "weather_group": "Fog",
+        "severity": 3,
+        "count": 9590
+      },
+      {
+        "weather_group": "Overcast",
+        "severity": 2,
+        "count": 248938
+      },
+      {
+        "weather_group": "Rain",
+        "severity": 3,
+        "count": 18231
+      },
+      {
+        "weather_group": "Other",
+        "severity": 2,
+        "count": 8309
+      },
+      {
+        "weather_group": "Light Rain",
+        "severity": 4,
+        "count": 9360
+      },
+      {
+        "weather_group": "Drizzle",
+        "severity": 2,
+        "count": 3536
+      },
+      {
+        "weather_group": "Smoke",
+        "severity": 2,
+        "count": 10377
+      },
+      {
+        "weather_group": "N/A Precipitation",
+        "severity": 2,
+        "count": 2924
+      },
+      {
+        "weather_group": "Light Snow",
+        "severity": 3,
+        "count": 22132
+      },
+      {
+        "weather_group": "Light Rain",
+        "severity": 1,
+        "count": 2338
+      },
+      {
+        "weather_group": "Haze / Windy",
+        "severity": 2,
+        "count": 1478
+      },
+      {
+        "weather_group": "Light Thunderstorms and Rain",
+        "severity": 3,
+        "count": 1903
+      },
+      {
+        "weather_group": "Heavy Thunderstorms and Rain",
+        "severity": 2,
+        "count": 1410
+      },
+      {
+        "weather_group": "Drizzle",
+        "severity": 1,
+        "count": 11
+      },
+      {
+        "weather_group": "Light Freezing Drizzle",
+        "severity": 3,
+        "count": 332
+      },
+      {
+        "weather_group": "Shallow Fog",
+        "severity": 4,
+        "count": 33
+      },
+      {
+        "weather_group": "Heavy T-Storm",
+        "severity": 1,
+        "count": 150
+      },
+      {
+        "weather_group": "Light Rain with Thunder",
+        "severity": 1,
+        "count": 228
+      },
+      {
+        "weather_group": "Patches of Fog",
+        "severity": 1,
+        "count": 18
+      },
+      {
+        "weather_group": "Showers in the Vicinity",
+        "severity": 1,
+        "count": 16
+      },
+      {
+        "weather_group": "Heavy T-Storm / Windy",
+        "severity": 1,
+        "count": 19
+      },
+      {
+        "weather_group": "Cloudy",
+        "severity": 2,
+        "count": 692929
+      },
+      {
+        "weather_group": "Cloudy",
+        "severity": 3,
+        "count": 93340
+      },
+      {
+        "weather_group": "Heavy T-Storm / Windy",
+        "severity": 3,
+        "count": 169
+      },
+      {
+        "weather_group": "Mostly Cloudy",
+        "severity": 4,
+        "count": 23555
+      },
+      {
+        "weather_group": "Cloudy",
+        "severity": 4,
+        "count": 22828
+      },
+      {
+        "weather_group": "Heavy T-Storm",
+        "severity": 3,
+        "count": 1617
+      },
+      {
+        "weather_group": "Light Rain / Windy",
+        "severity": 2,
+        "count": 6565
+      },
+      {
+        "weather_group": "Cloudy / Windy",
+        "severity": 2,
+        "count": 14393
+      },
+      {
+        "weather_group": "Heavy Rain / Windy",
+        "severity": 3,
+        "count": 250
+      },
+      {
+        "weather_group": "Other",
+        "severity": 4,
+        "count": 374
+      },
+      {
+        "weather_group": "Shallow Fog",
+        "severity": 3,
+        "count": 492
+      },
+      {
+        "weather_group": "Rain / Windy",
+        "severity": 3,
+        "count": 342
+      },
+      {
+        "weather_group": "Heavy T-Storm / Windy",
+        "severity": 2,
+        "count": 894
+      },
+      {
+        "weather_group": "Wintry Mix",
+        "severity": 3,
+        "count": 1015
+      },
+      {
+        "weather_group": "Light Freezing Rain",
+        "severity": 2,
+        "count": 2286
+      },
+      {
+        "weather_group": "Clear",
+        "severity": 4,
+        "count": 26479
+      },
+      {
+        "weather_group": "Smoke",
+        "severity": 3,
+        "count": 1884
+      },
+      {
+        "weather_group": "Thunderstorms and Rain",
+        "severity": 3,
+        "count": 914
+      },
+      {
+        "weather_group": "Light Rain / Windy",
+        "severity": 4,
+        "count": 200
+      },
+      {
+        "weather_group": "Light Snow / Windy",
+        "severity": 4,
+        "count": 210
+      },
+      {
+        "weather_group": "Light Freezing Fog",
+        "severity": 2,
+        "count": 680
+      },
+      {
+        "weather_group": "Partly Cloudy / Windy",
+        "severity": 1,
+        "count": 113
+      },
+      {
+        "weather_group": "Haze / Windy",
+        "severity": 1,
+        "count": 2
+      },
+      {
+        "weather_group": "Light Rain",
+        "severity": 2,
+        "count": 270162
+      },
+      {
+        "weather_group": "Unknown",
+        "severity": 2,
+        "count": 134781
+      },
+      {
+        "weather_group": "Haze",
+        "severity": 3,
+        "count": 14321
+      },
+      {
+        "weather_group": "Thunder in the Vicinity",
+        "severity": 3,
+        "count": 2171
+      },
+      {
+        "weather_group": "Scattered Clouds",
+        "severity": 3,
+        "count": 66037
+      },
+      {
+        "weather_group": "Patches of Fog",
+        "severity": 2,
+        "count": 3267
+      },
+      {
+        "weather_group": "N/A Precipitation",
+        "severity": 3,
+        "count": 204
+      },
+      {
+        "weather_group": "Cloudy / Windy",
+        "severity": 3,
+        "count": 2083
+      },
+      {
+        "weather_group": "Fair",
+        "severity": 1,
+        "count": 34359
+      },
+      {
+        "weather_group": "Cloudy",
+        "severity": 1,
+        "count": 7985
+      },
+      {
+        "weather_group": "Snow",
+        "severity": 2,
+        "count": 12387
+      },
+      {
+        "weather_group": "Fair / Windy",
+        "severity": 4,
+        "count": 1014
+      },
+      {
+        "weather_group": "Light Drizzle",
+        "severity": 4,
+        "count": 750
+      },
+      {
+        "weather_group": "Mist",
+        "severity": 2,
+        "count": 2690
+      },
+      {
+        "weather_group": "Light Snow",
+        "severity": 4,
+        "count": 4759
+      },
+      {
+        "weather_group": "Heavy Rain / Windy",
+        "severity": 2,
+        "count": 1241
+      },
+      {
+        "weather_group": "Scattered Clouds",
+        "severity": 4,
+        "count": 5971
+      },
+      {
+        "weather_group": "Overcast",
+        "severity": 4,
+        "count": 13867
+      },
+      {
+        "weather_group": "Mist",
+        "severity": 4,
+        "count": 95
+      },
+      {
+        "weather_group": "Light Thunderstorms and Rain",
+        "severity": 4,
+        "count": 127
+      },
+      {
+        "weather_group": "Light Freezing Fog",
+        "severity": 4,
+        "count": 72
+      },
+      {
+        "weather_group": "Thunder",
+        "severity": 1,
+        "count": 168
+      },
+      {
+        "weather_group": "T-Storm",
+        "severity": 1,
+        "count": 211
+      },
+      {
+        "weather_group": "Unknown",
+        "severity": 3,
+        "count": 30295
+      },
+      {
+        "weather_group": "Fog",
+        "severity": 2,
+        "count": 86212
+      },
+      {
+        "weather_group": "Heavy Rain",
+        "severity": 2,
+        "count": 24132
+      },
+      {
+        "weather_group": "Heavy Rain",
+        "severity": 3,
+        "count": 7230
+      },
+      {
+        "weather_group": "Showers in the Vicinity",
+        "severity": 2,
+        "count": 1206
+      },
+      {
+        "weather_group": "Unknown",
+        "severity": 4,
+        "count": 7429
+      },
+      {
+        "weather_group": "Fair / Windy",
+        "severity": 3,
+        "count": 3454
+      },
+      {
+        "weather_group": "Light Rain / Windy",
+        "severity": 3,
+        "count": 1147
+      },
+      {
+        "weather_group": "Mostly Cloudy / Windy",
+        "severity": 3,
+        "count": 2324
+      },
+      {
+        "weather_group": "Light Snow",
+        "severity": 2,
+        "count": 101703
+      },
+      {
+        "weather_group": "Cloudy / Windy",
+        "severity": 4,
+        "count": 455
+      },
+      {
+        "weather_group": "Snow / Windy",
+        "severity": 2,
+        "count": 1148
+      },
+      {
+        "weather_group": "Light Freezing Rain",
+        "severity": 3,
+        "count": 969
+      },
+      {
+        "weather_group": "Wintry Mix",
+        "severity": 4,
+        "count": 400
+      },
+      {
+        "weather_group": "Light Snow / Windy",
+        "severity": 3,
+        "count": 465
+      },
+      {
+        "weather_group": "Thunderstorm",
+        "severity": 3,
+        "count": 1597
+      },
+      {
+        "weather_group": "Patches of Fog",
+        "severity": 3,
+        "count": 802
+      },
+      {
+        "weather_group": "Partly Cloudy / Windy",
+        "severity": 4,
+        "count": 272
+      },
+      {
+        "weather_group": "Light Freezing Rain",
+        "severity": 4,
+        "count": 209
+      },
+      {
+        "weather_group": "Heavy Rain / Windy",
+        "severity": 4,
+        "count": 20
+      },
+      {
+        "weather_group": "Thunder",
+        "severity": 4,
+        "count": 238
+      },
+      {
+        "weather_group": "Unknown",
+        "severity": 1,
+        "count": 954
+      },
+      {
+        "weather_group": "Showers in the Vicinity",
+        "severity": 4,
+        "count": 37
+      },
+      {
+        "weather_group": "Thunderstorms and Rain",
+        "severity": 4,
+        "count": 49
+      },
+      {
+        "weather_group": "Shallow Fog",
+        "severity": 1,
+        "count": 23
+      },
+      {
+        "weather_group": "Light Rain / Windy",
+        "severity": 1,
+        "count": 34
+      },
+      {
+        "weather_group": "Clear",
+        "severity": 3,
+        "count": 244956
+      },
+      {
+        "weather_group": "Haze",
+        "severity": 2,
+        "count": 60607
+      },
+      {
+        "weather_group": "T-Storm",
+        "severity": 2,
+        "count": 13313
+      },
+      {
+        "weather_group": "T-Storm",
+        "severity": 3,
+        "count": 2877
+      },
+      {
+        "weather_group": "Light Rain with Thunder",
+        "severity": 2,
+        "count": 10706
+      },
+      {
+        "weather_group": "Partly Cloudy / Windy",
+        "severity": 2,
+        "count": 8527
+      },
+      {
+        "weather_group": "Shallow Fog",
+        "severity": 2,
+        "count": 2520
+      },
+      {
+        "weather_group": "Other",
+        "severity": 3,
+        "count": 1377
+      },
+      {
+        "weather_group": "T-Storm",
+        "severity": 4,
+        "count": 409
+      },
+      {
+        "weather_group": "Showers in the Vicinity",
+        "severity": 3,
+        "count": 255
+      },
+      {
+        "weather_group": "Drizzle",
+        "severity": 4,
+        "count": 237
+      },
+      {
+        "weather_group": "Heavy T-Storm",
+        "severity": 4,
+        "count": 153
+      },
+      {
+        "weather_group": "Thunder in the Vicinity",
+        "severity": 4,
+        "count": 386
+      },
+      {
+        "weather_group": "Light Freezing Fog",
+        "severity": 3,
+        "count": 249
+      },
+      {
+        "weather_group": "Heavy Snow",
+        "severity": 4,
+        "count": 263
+      },
+      {
+        "weather_group": "Patches of Fog",
+        "severity": 4,
+        "count": 57
+      },
+      {
+        "weather_group": "Light Drizzle",
+        "severity": 1,
+        "count": 148
+      },
+      {
+        "weather_group": "Heavy Rain / Windy",
+        "severity": 1,
+        "count": 12
+      },
+      {
+        "weather_group": "Heavy T-Storm / Windy",
+        "severity": 4,
+        "count": 14
+      },
+      {
+        "weather_group": "Light Freezing Rain",
+        "severity": 1,
+        "count": 1
+      },
+      {
+        "weather_group": "Light Thunderstorms and Rain",
+        "severity": 1,
+        "count": 4
+      },
+      {
+        "weather_group": "N/A Precipitation",
+        "severity": 1,
+        "count": 1
+      },
+      {
+        "weather_group": "Wintry Mix",
+        "severity": 1,
+        "count": 2
+      },
+      {
+        "weather_group": "Heavy Snow",
+        "severity": 1,
+        "count": 1
+      },
+      {
+        "weather_group": "Thunderstorm",
+        "severity": 1,
+        "count": 1
+      }
+    ],
+    "interpretation": "A significant result indicates association; Cramer's V describes effect size. Rare weather labels (<1000) are pooled into Other."
+  },
+  "h2_visibility_duration": {
+    "test": "Spearman rank correlation and Kruskal-Wallis",
+    "sample_n": 93932,
+    "spearman_rho": 0.006387061052141778,
+    "spearman_p_value": 0.0502862070261456,
+    "kruskal_h": 36.26712921463961,
+    "kruskal_p_value": 6.575131209534699e-08,
+    "significant_at_0_05": false,
+    "group_difference_significant_at_0_05": true,
+    "sample_seed": 2026,
+    "sampling": "Deterministic full-period hash sample: xxhash64(ID, seed) modulo 10,000 < 125 (about 1.25%); valid duration 0–7 days",
+    "warning": "Very large datasets can make tiny associations statistically significant; inspect rho and group medians."
+  },
+  "h3_weekday_hour": {
+    "test": "chi-square independence (weekday × hour)",
+    "chi2": 292179.2342908594,
+    "degrees_freedom": 138,
+    "p_value": 0.0,
+    "n": 7728394,
+    "significant_at_0_05": true,
+    "peak_hour": 7,
+    "p_value_display": "<1e-300 (floating-point underflow)",
+    "weekend_vs_weekday_counts": [
+      {
+        "is_weekend": true,
+        "count": 1231427
+      },
+      {
+        "is_weekend": false,
+        "count": 6496967
+      }
+    ],
+    "counts_by_weekday_hour": [
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 5,
+        "count": 39925
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 21,
+        "count": 29302
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 12,
+        "count": 54064
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 18,
+        "count": 80560
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 21,
+        "count": 26300
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 15,
+        "count": 82437
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 0,
+        "count": 13895
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 11,
+        "count": 30287
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 8,
+        "count": 23467
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 0,
+        "count": 16299
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 12,
+        "count": 65826
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 4,
+        "count": 29408
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 3,
+        "count": 10457
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 16,
+        "count": 103133
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 18,
+        "count": 73388
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 15,
+        "count": 91157
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 17,
+        "count": 104263
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 17,
+        "count": 102421
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 17,
+        "count": 104944
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 20,
+        "count": 32578
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 5,
+        "count": 40481
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 23,
+        "count": 16270
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 10,
+        "count": 54018
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 21,
+        "count": 25807
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 13,
+        "count": 34910
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 17,
+        "count": 31238
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 8,
+        "count": 18069
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 4,
+        "count": 13739
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 11,
+        "count": 39192
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 18,
+        "count": 34731
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 19,
+        "count": 30075
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 6,
+        "count": 18225
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 11,
+        "count": 64188
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 9,
+        "count": 59610
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 0,
+        "count": 18443
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 2,
+        "count": 11348
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 13,
+        "count": 63540
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 9,
+        "count": 63699
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 6,
+        "count": 74877
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 3,
+        "count": 11383
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 11,
+        "count": 55949
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 22,
+        "count": 24534
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 14,
+        "count": 69849
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 2,
+        "count": 10576
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 16,
+        "count": 93133
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 22,
+        "count": 22339
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 20,
+        "count": 32308
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 3,
+        "count": 11316
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 23,
+        "count": 15757
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 3,
+        "count": 14463
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 7,
+        "count": 21687
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 14,
+        "count": 44412
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 23,
+        "count": 18414
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 15,
+        "count": 101181
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 21,
+        "count": 26437
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 3,
+        "count": 12445
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 22,
+        "count": 19137
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 0,
+        "count": 18356
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 8,
+        "count": 109284
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 5,
+        "count": 40302
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 18,
+        "count": 73030
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 19,
+        "count": 45035
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 23,
+        "count": 17168
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 8,
+        "count": 114417
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 1,
+        "count": 12741
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 10,
+        "count": 56654
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 15,
+        "count": 88464
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 19,
+        "count": 46863
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 9,
+        "count": 65297
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 10,
+        "count": 56295
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 12,
+        "count": 52573
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 13,
+        "count": 59791
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 11,
+        "count": 54141
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 3,
+        "count": 10066
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 1,
+        "count": 11929
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 8,
+        "count": 101378
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 14,
+        "count": 67504
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 4,
+        "count": 26924
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 21,
+        "count": 32802
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 2,
+        "count": 11397
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 10,
+        "count": 25804
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 18,
+        "count": 29751
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 1,
+        "count": 16628
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 14,
+        "count": 35873
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 15,
+        "count": 41687
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 22,
+        "count": 29478
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 8,
+        "count": 94220
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 14,
+        "count": 84826
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 22,
+        "count": 23369
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 10,
+        "count": 57033
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 16,
+        "count": 100804
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 19,
+        "count": 47894
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 16,
+        "count": 101482
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 7,
+        "count": 117174
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 18,
+        "count": 74474
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 9,
+        "count": 65726
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 4,
+        "count": 25518
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 20,
+        "count": 34213
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 7,
+        "count": 118920
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 2,
+        "count": 12300
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 7,
+        "count": 102664
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 9,
+        "count": 59123
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 19,
+        "count": 26534
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 20,
+        "count": 23975
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 15,
+        "count": 34017
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 9,
+        "count": 28713
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 10,
+        "count": 59073
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 5,
+        "count": 13616
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 16,
+        "count": 32947
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 4,
+        "count": 26377
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 0,
+        "count": 15656
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 22,
+        "count": 22947
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 17,
+        "count": 104387
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 6,
+        "count": 78821
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 11,
+        "count": 54529
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 17,
+        "count": 92492
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 19,
+        "count": 43231
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 13,
+        "count": 58166
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 9,
+        "count": 20866
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 7,
+        "count": 18238
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 20,
+        "count": 27191
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 12,
+        "count": 41892
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 10,
+        "count": 33829
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 5,
+        "count": 14518
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 13,
+        "count": 73815
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 6,
+        "count": 67214
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 16,
+        "count": 39715
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 2,
+        "count": 13224
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 4,
+        "count": 13690
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 1,
+        "count": 16581
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 22,
+        "count": 25841
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 16,
+        "count": 110755
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 20,
+        "count": 35162
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 0,
+        "count": 15138
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 21,
+        "count": 27882
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 15,
+        "count": 86912
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 5,
+        "count": 39948
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 0,
+        "count": 14591
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 12,
+        "count": 52131
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 18,
+        "count": 66108
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 6,
+        "count": 16167
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 23,
+        "count": 19356
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 2,
+        "count": 16862
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 3,
+        "count": 13733
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 20,
+        "count": 39799
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 23,
+        "count": 21630
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 1,
+        "count": 13487
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 23,
+        "count": 17944
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 7,
+        "count": 112497
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 11,
+        "count": 56754
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 14,
+        "count": 74608
+      },
+      {
+        "weekday_num": 5,
+        "weekday": "Thursday",
+        "event_hour": 12,
+        "count": 55878
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 6,
+        "count": 78383
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 13,
+        "count": 62322
+      },
+      {
+        "weekday_num": 4,
+        "weekday": "Wednesday",
+        "event_hour": 14,
+        "count": 71774
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 8,
+        "count": 116741
+      },
+      {
+        "weekday_num": 3,
+        "weekday": "Tuesday",
+        "event_hour": 4,
+        "count": 24196
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 6,
+        "count": 72150
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 21,
+        "count": 22922
+      },
+      {
+        "weekday_num": 1,
+        "weekday": "Sunday",
+        "event_hour": 12,
+        "count": 32637
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 17,
+        "count": 36270
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 13,
+        "count": 43901
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 7,
+        "count": 96292
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 19,
+        "count": 55489
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 5,
+        "count": 39392
+      },
+      {
+        "weekday_num": 7,
+        "weekday": "Saturday",
+        "event_hour": 2,
+        "count": 17520
+      },
+      {
+        "weekday_num": 2,
+        "weekday": "Monday",
+        "event_hour": 1,
+        "count": 11676
+      },
+      {
+        "weekday_num": 6,
+        "weekday": "Friday",
+        "event_hour": 1,
+        "count": 14029
+      }
+    ],
+    "daily_count_test": "Mann-Whitney U on all calendar dates from min to max, including zero-event days",
+    "calendar_days_weekday": 1882,
+    "calendar_days_weekend": 752,
+    "calendar_includes_zero_event_days": true,
+    "mean_accidents_per_calendar_weekday": 3452.1609989373005,
+    "mean_accidents_per_calendar_weekend": 1637.535904255319,
+    "daily_count_u": 1106978.5,
+    "daily_count_p_value": 1.290839000872764e-113,
+    "daily_count_difference_significant_at_0_05": true
+  },
+  "additional_infrastructure_severity": {
+    "Junction": {
+      "chi2": 21589.582419632185,
+      "p_value": 0.0,
+      "p_value_display": "<1e-300 (floating-point underflow)",
+      "n": 7728394,
+      "levels": [
+        "False",
+        "True"
+      ],
+      "significant_at_0_05": true
+    },
+    "Traffic_Signal": {
+      "chi2": 113396.20973424113,
+      "p_value": 0.0,
+      "p_value_display": "<1e-300 (floating-point underflow)",
+      "n": 7728394,
+      "levels": [
+        "False",
+        "True"
+      ],
+      "significant_at_0_05": true
+    },
+    "Crossing": {
+      "chi2": 113097.25078821395,
+      "p_value": 0.0,
+      "p_value_display": "<1e-300 (floating-point underflow)",
+      "n": 7728394,
+      "levels": [
+        "False",
+        "True"
+      ],
+      "significant_at_0_05": true
+    },
+    "Railway": {
+      "chi2": 1181.1990385789945,
+      "p_value": 8.797445165229474e-256,
+      "p_value_display": "8.797e-256",
+      "n": 7728394,
+      "levels": [
+        "False",
+        "True"
+      ],
+      "significant_at_0_05": true
+    }
+  }
+}

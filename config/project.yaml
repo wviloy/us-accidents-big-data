@@ -1,0 +1,17 @@
+dataset_path: US_Accidents_March23.csv
+spark:
+  master: "local[4]"
+  shuffle_partitions: 8
+  driver_memory: 4g
+  timezone: UTC
+paths:
+  silver: data/processed/accidents
+  gold: data/analytics
+  metrics: outputs/metrics
+  charts: outputs/charts
+  models: outputs/models
+analysis:
+  min_weather_group_size: 1000
+  sample_size: 100000
+  sample_seed: 2026
+  max_duration_minutes: 10080

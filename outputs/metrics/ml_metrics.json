@@ -1,0 +1,50 @@
+{
+  "method": "Spark MLlib KMeans",
+  "k": 4,
+  "sample_n": 135127,
+  "silhouette_euclidean": 0.3138033398777094,
+  "seed": 2026,
+  "features": [
+    "start latitude",
+    "start longitude",
+    "hour of day",
+    "visibility",
+    "temperature",
+    "humidity"
+  ],
+  "limitations": "Exploratory clusters of locations and recorded conditions, not crash-risk groups; standardized inputs; deterministic full-period hash sample about 1.8%; does not imply causality.",
+  "centers_standardized": [
+    [
+      -0.6465332166120763,
+      -0.32629656068325535,
+      0.48904640242618713,
+      0.29350549334930903,
+      0.7260582002144375,
+      -0.6640666203636748
+    ],
+    [
+      0.8144346278050553,
+      0.4270670865480173,
+      0.6217037087302952,
+      0.33785342826251097,
+      -0.3340580428058848,
+      -0.2237054126962547
+    ],
+    [
+      -0.03235406661300044,
+      0.01970822711704543,
+      -1.1068521611039719,
+      0.21006892903216887,
+      -0.3544758097301399,
+      0.6216791816675713
+    ],
+    [
+      0.37256152021286026,
+      0.05817304380376681,
+      -0.2185176310767173,
+      -2.3037953395060056,
+      -0.7491475070197583,
+      1.1382834764668504
+    ]
+  ]
+}

@@ -1,0 +1,67 @@
+name: us-accidents-bigdata
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-accidents}
+      POSTGRES_USER: ${POSTGRES_USER:-accidents}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports: ["5432:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-accidents} -d ${POSTGRES_DB:-accidents}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  airflow-init:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment: &airflow-env
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-accidents}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-accidents}
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "1"
+      AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+      AIRFLOW_ADMIN_USER: ${AIRFLOW_ADMIN_USER:-admin}
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-local_admin_change_me}
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-accidents}
+      POSTGRES_USER: ${POSTGRES_USER:-accidents}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PROJECT_ROOT: /opt/project
+      PROJECT_PYTHON: python
+      SPARK_MASTER: local[4]
+      SPARK_SHUFFLE_PARTITIONS: "8"
+      SPARK_DRIVER_MEMORY: 2g
+      JAVA_HOME: /opt/java/openjdk
+    volumes: [".:/opt/project"]
+    command: >
+      bash -c "airflow db migrate && (airflow users create --username $$AIRFLOW_ADMIN_USER --password $$AIRFLOW_ADMIN_PASSWORD --firstname Project --lastname Admin --role Admin --email admin@example.local || true)"
+  airflow-webserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    depends_on:
+      airflow-init: {condition: service_completed_successfully}
+    environment: *airflow-env
+    volumes: [".:/opt/project"]
+    ports: ["8080:8080"]
+    command: webserver
+  airflow-scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    depends_on:
+      airflow-init: {condition: service_completed_successfully}
+    environment: *airflow-env
+    volumes:
+      - .:/opt/project
+      - ./airflow/dags:/opt/airflow/dags
+    command: scheduler
+volumes:
+  postgres-data:

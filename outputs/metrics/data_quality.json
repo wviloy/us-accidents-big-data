@@ -1,0 +1,19 @@
+{
+  "source_rows": 7728394,
+  "rows_silver": 7728394,
+  "missing_start": 0,
+  "missing_end": 0,
+  "nonpositive_duration": 0,
+  "duration_over_7d": 6824,
+  "missing_visibility": 177098,
+  "invalid_coordinates": 0,
+  "states": 49,
+  "excluded_duration_outliers_from_duration_tests": 6824,
+  "rules": [
+    "unique ID (first Spark row retained)",
+    "parseable Start_Time",
+    "Severity in 1..4",
+    "duration analysis uses 0 < duration <= 10080 minutes",
+    "coordinate and null anomalies are measured, not dropped"
+  ]
+}
