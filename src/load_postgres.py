@@ -21,8 +21,12 @@ TABLES={
 
 def main():
  import psycopg2
+ required = ["POSTGRES_HOST", "POSTGRES_DB", "POSTGRES_USER", "POSTGRES_PASSWORD"]
+ missing = [name for name in required if not os.getenv(name)]
+ if missing:
+  raise RuntimeError(f"Set PostgreSQL connection variables explicitly; missing: {', '.join(missing)}")
  conn=psycopg2.connect(host=os.getenv("POSTGRES_HOST","localhost"),port=os.getenv("POSTGRES_PORT","5432"),
-   dbname=os.getenv("POSTGRES_DB","accidents"),user=os.getenv("POSTGRES_USER","accidents"),password=os.getenv("POSTGRES_PASSWORD","change_me_local_only"))
+   dbname=os.environ["POSTGRES_DB"],user=os.environ["POSTGRES_USER"],password=os.environ["POSTGRES_PASSWORD"])
  try:
   with conn,conn.cursor() as cur:
    cur.execute((ROOT/"sql/schema.sql").read_text(encoding="utf-8"))

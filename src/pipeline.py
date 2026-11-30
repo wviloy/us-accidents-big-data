@@ -56,7 +56,7 @@ def validate_source() -> dict:
                 width_errors += len(row) != len(header)
     if not header:
         raise ValueError("CSV header is missing")
-    required = {"ID", "Severity", "Start_Time", "End_Time", "State", "Weather_Condition", "Visibility(mi)"}
+    required = {"ID", "Severity", "Start_Time", "End_Time", "Timezone", "State", "Weather_Condition", "Visibility(mi)"}
     missing = sorted(required.difference(header))
     if missing:
         raise ValueError(f"Required columns are missing: {missing}")
@@ -97,7 +97,7 @@ def build_silver() -> None:
                .option("encoding", "UTF-8").csv(source))
         # Project only fields used by analysis before the ID shuffle; this bounds
         # temporary disk use on the 8 GiB classroom machine.
-        retained = ["ID", "Severity", "Start_Time", "End_Time", "Start_Lat", "Start_Lng",
+        retained = ["ID", "Severity", "Start_Time", "End_Time", "Timezone", "Start_Lat", "Start_Lng",
                     "Temperature(F)", "Humidity(%)", "Visibility(mi)", "Distance(mi)",
                     "Wind_Speed(mph)", "Pressure(in)", "Precipitation(in)", "Weather_Condition",
                     "State", "Junction", "Traffic_Signal", "Crossing", "Railway"]
@@ -105,6 +105,7 @@ def build_silver() -> None:
         # Explicitly cast analytical fields; retain the selected source fields.
         c = raw.withColumn("start_ts", F.to_timestamp("Start_Time")) \
                .withColumn("end_ts", F.to_timestamp("End_Time")) \
+               .withColumn("source_timezone", F.col("Timezone")) \
                .withColumn("severity", F.col("Severity").cast("int")) \
                .withColumn("start_lat", F.col("Start_Lat").cast("double")) \
                .withColumn("start_lng", F.col("Start_Lng").cast("double")) \
@@ -125,8 +126,20 @@ def build_silver() -> None:
         c = c.withColumn("duration_valid", F.col("duration_min").between(0.01, 10080.0))
         # Core validity rules: retain valid records, remove duplicate IDs and rows
         # without a parseable start, valid severity, or stable identifier.
-        clean = (c.filter(F.col("ID").isNotNull() & F.col("start_ts").isNotNull() & F.col("severity").between(1, 4))
-                 .dropDuplicates(["ID"]))
+        eligible = c.filter(F.col("ID").isNotNull() & F.col("start_ts").isNotNull() & F.col("severity").between(1, 4))
+        from pyspark.sql import Window
+        completeness_fields = ["end_ts", "source_timezone", "start_lat", "start_lng", "temperature_f", "humidity_pct",
+                               "visibility_mi", "distance_mi", "wind_speed_mph", "pressure_in", "precipitation_in",
+                               "Weather_Condition", "State", "Junction", "Traffic_Signal", "Crossing", "Railway"]
+        completeness = sum(F.col(name).isNotNull().cast("int") for name in completeness_fields)
+        # Pick the most complete duplicate, then use source fields as a stable
+        # tie-break so repeated runs do not depend on Spark partition order.
+        tie_breakers = [F.coalesce(F.col(name).cast("string"), F.lit("")).asc() for name in retained if name != "ID"]
+        dedupe_window = Window.partitionBy("ID").orderBy(completeness.desc(), *tie_breakers)
+        clean = (eligible.withColumn("_completeness", completeness)
+                 .withColumn("_duplicate_rank", F.row_number().over(dedupe_window))
+                 .filter(F.col("_duplicate_rank") == 1)
+                 .drop("_completeness", "_duplicate_rank"))
         LOG.info("Writing Silver Parquet to %s", p["silver"])
         clean.coalesce(12).write.mode("overwrite").option("compression", "snappy").parquet(str(p["silver"]))
         silver = spark.read.parquet(str(p["silver"]))
@@ -143,7 +156,7 @@ def build_silver() -> None:
         p["metrics"].mkdir(parents=True, exist_ok=True)
         quality = {"source_rows": int(source_info["logical_records"]), **{k: (int(v) if v is not None else 0) for k, v in agg.items()},
                    "excluded_duration_outliers_from_duration_tests": int(agg.get("duration_over_7d") or 0),
-                   "rules": ["unique ID (first Spark row retained)", "parseable Start_Time", "Severity in 1..4", "duration analysis uses 0 < duration <= 10080 minutes", "coordinate and null anomalies are measured, not dropped"]}
+                   "rules": ["unique ID (row with most populated analytical fields retained; ties sorted by source fields)", "parseable Start_Time", "Severity in 1..4", "duration analysis uses 0 < duration <= 10080 minutes", "coordinate and null anomalies are measured, not dropped", "Start_Time and End_Time are analyzed as source wall-clock times; Timezone is retained as metadata and no UTC conversion is applied"]}
         (p["metrics"] / "data_quality.json").write_text(json.dumps(quality, indent=2), encoding="utf-8")
         LOG.info("Silver completed: %s rows", quality["rows_silver"])
     finally:
@@ -261,8 +274,12 @@ def analyze_hypotheses() -> None:
             "significant_at_0_05":bool(pv < .05), "weather_counts_by_severity":[r.asDict() for r in wc],
             "interpretation":"A significant result indicates association; Cramer's V describes effect size. Rare weather labels (<1000) are pooled into Other."}
         # H2: bounded deterministic sample to keep driver memory low; robust group test on same sample.
+        import yaml
+        analysis_config = yaml.safe_load((ROOT / "config/project.yaml").read_text(encoding="utf-8")).get("analysis", {})
+        sample_fraction = float(analysis_config.get("visibility_sample_fraction", 0.0125))
+        sample_threshold = max(1, min(9999, round(sample_fraction * 10000)))
         sample = (d.filter(F.col("duration_valid") & F.col("visibility_mi").isNotNull() & (F.col("visibility_mi") >= 0)
-                           & (F.pmod(F.xxhash64(F.col("ID"), F.lit(2026)), F.lit(10000)) < 125))
+                           & (F.pmod(F.xxhash64(F.col("ID"), F.lit(2026)), F.lit(10000)) < sample_threshold))
                   .select("visibility_mi", "duration_min", "event_date").toPandas())
         if len(sample) < 100:
             raise RuntimeError(f"Too few visibility-duration observations in sample: {len(sample)}")
@@ -274,7 +291,8 @@ def analyze_hypotheses() -> None:
         results["h2_visibility_duration"] = {"test":"Spearman rank correlation and Kruskal-Wallis", "sample_n":int(len(sample)),
             "spearman_rho":float(rho), "spearman_p_value":float(sp), "kruskal_h":float(hstat), "kruskal_p_value":float(hp),
             "significant_at_0_05":bool(sp < .05), "group_difference_significant_at_0_05":bool(hp < .05),
-            "sample_seed":2026,"sampling":"Deterministic full-period hash sample: xxhash64(ID, seed) modulo 10,000 < 125 (about 1.25%); valid duration 0–7 days",
+            "sample_seed":2026,"sampling":f"Deterministic full-period hash sample: xxhash64(ID, seed) modulo 10,000 < {sample_threshold} (about {sample_threshold / 100:.2f}%); valid duration 0–7 days",
+            "interpretation":("No statistically significant monotonic relationship was detected at alpha=0.05; the direction 'lower visibility means longer duration' is not supported. Group distributions may still differ." if sp >= .05 else "A statistically significant monotonic association was detected; its magnitude and direction must be interpreted using Spearman rho, without causal claims."),
             "warning":"Very large datasets can make tiny associations statistically significant; inspect rho and group medians."}
         # H3: full Spark count table and chi-square association of weekday with hour.
         tc = d.groupBy("weekday_num", "weekday", "event_hour").count().collect()
@@ -350,10 +368,16 @@ def run_ml() -> None:
         centers=model.stages[-1].clusterCenters()
         p["models"].mkdir(parents=True,exist_ok=True)
         model.write().overwrite().save(str(p["models"]/"kmeans_pipeline"))
+        profile_fields = [("mean_lat", F.avg("lat")), ("mean_lng", F.avg("lng")), ("mean_hour", F.avg("hour")),
+                          ("mean_visibility_mi", F.avg("visibility")), ("mean_temperature_f", F.avg("temperature")),
+                          ("mean_humidity_pct", F.avg("humidity"))]
+        profile_agg = [F.count("*").alias("cluster_n")] + [expr.alias(name) for name, expr in profile_fields]
+        cluster_profiles = [row.asDict() for row in predicted.groupBy("cluster").agg(*profile_agg).orderBy("cluster").collect()]
         metrics={"method":"Spark MLlib KMeans", "k":4,"sample_n":n,"silhouette_euclidean":float(score),"seed":2026,
                  "features":["start latitude","start longitude","hour of day","visibility","temperature","humidity"],
                  "limitations":"Exploratory clusters of locations and recorded conditions, not crash-risk groups; standardized inputs; deterministic full-period hash sample about 1.8%; does not imply causality.",
-                 "centers_standardized":[[float(x) for x in c] for c in centers]}
+                 "centers_standardized":[[float(x) for x in c] for c in centers],
+                 "cluster_profiles_original_units":cluster_profiles}
         (p["metrics"]/"ml_metrics.json").write_text(json.dumps(metrics,indent=2),encoding="utf-8")
         centers_df=spark.createDataFrame([(i,)+tuple(float(x) for x in c) for i,c in enumerate(centers)],
           ["cluster","lat_z","lng_z","hour_z","visibility_z","temperature_z","humidity_z"])

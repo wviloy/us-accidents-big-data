@@ -31,7 +31,10 @@ def main():
  for i,lv in enumerate(levels):
   vals=np.array([wx[n].get(lv,0) for n in names],dtype=float); den=np.array([sum(wx[n].values()) for n in names]); vals=100*vals/den
   ax.bar(names,vals,bottom=bottom,label=f"Severity {lv}",color=COLORS[i%len(COLORS)]);bottom+=vals
- ax.set_ylabel("Доля происшествий, %");ax.set_title("Severity по погодным условиям (топ-15 категорий)");ax.tick_params(axis="x",rotation=55);ax.legend(ncol=4,loc="upper center",bbox_to_anchor=(.5,-.30));fig.tight_layout();fig.savefig(OUT/"h1_weather_severity.png",bbox_inches="tight");plt.close(fig)
+ group_sizes=[sum(wx[n].values()) for n in names]
+ for i,n in enumerate(names):ax.text(i,101,f"n={group_sizes[i]:,}".replace(","," "),ha="center",va="bottom",fontsize=7,rotation=90)
+ h1_note=f"χ²({h1['degrees_freedom']})={h1['chi2']:,.0f}; p={h1['p_value_display']}; Cramer's V={h1['cramers_v']:.3f}. Редкие категории объединены в Other."
+ ax.set_ylim(0,128);ax.set_ylabel("Доля происшествий, %");ax.set_title("Severity по погодным группам (группировка как в тесте H1)",pad=28);ax.tick_params(axis="x",rotation=55);ax.legend(ncol=4,loc="upper center",bbox_to_anchor=(.5,-.30));fig.text(.5,.015,h1_note,ha="center",fontsize=8);fig.tight_layout(rect=(0,.06,1,1));fig.savefig(OUT/"h1_weather_severity.png",bbox_inches="tight");plt.close(fig)
  # H2: mean and median duration by visibility band.
  rows=csv_rows("mart_visibility_duration"); order=["<1 mi","1–<5 mi","5–<10 mi","10+ mi","Unknown"]; by={r["visibility_band"]:r for r in rows}; labels=[x for x in order if x in by]
  fig,ax=plt.subplots(figsize=(7,4));x=np.arange(len(labels));means=[float(by[a]["mean_duration_min"]) for a in labels];med=[float(by[a]["median_duration_min"]) for a in labels]

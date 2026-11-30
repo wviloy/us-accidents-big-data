@@ -3,7 +3,7 @@ flowchart LR
   B --> C["Apache Spark<br/>локальный режим"]
   C --> D["Silver<br/>Parquet, очищенные записи"]
   D --> E["Gold<br/>Parquet и CSV marts"]
-  E --> F["PostgreSQL<br/>аналитические витрины"]
-  F --> G["Yandex DataLens<br/>дашборд"]
+  E --> F["PostgreSQL<br/>локальные витрины (отдельный загрузчик)"]
+  E --> G["Yandex DataLens<br/>CSV-снимки, без прямого PostgreSQL"]
   C --> H["Метрики качества<br/>проверки гипотез, ML"]
   H --> E

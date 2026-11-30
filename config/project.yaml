@@ -12,6 +12,6 @@ paths:
   models: outputs/models
 analysis:
   min_weather_group_size: 1000
-  sample_size: 100000
+  visibility_sample_fraction: 0.0125
   sample_seed: 2026
   max_duration_minutes: 10080
